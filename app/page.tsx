@@ -37,9 +37,9 @@ function Tags({ items }: { items: readonly string[] }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project" id={`work-${project.id}`} style={{ "--project-accent": project.accent } as CSSProperties} aria-labelledby={`project-${project.id}`}>
+    <article className="project" data-reveal id={`work-${project.id}`} style={{ "--project-accent": project.accent } as CSSProperties} aria-labelledby={`project-${project.id}`}>
       {project.image && (
-        <div className="project-media" style={{ backgroundColor: project.accent }}>
+        <div className="project-media">
           <div className="project-window">
             <Image
               src={project.image}
@@ -93,42 +93,42 @@ export default function Home() {
         </div>
       </header>
       <main id="main">
-        <section className="hero-scene" id="top" aria-labelledby="hero-title">
-          <div className="hero-atmosphere" aria-hidden="true"><span /><span /><span /></div>
-          <div className="shell hero">
-            <div className="hero-copy">
-              <p className="eyebrow hero-role">Software engineer</p>
-              <h1 id="hero-title"><span className="hero-line"><span>Srujana</span></span>{" "}<span className="hero-line"><em>Bhavani<span>.</span></em></span></h1>
-              <p className="hero-intro">
-                I build full-stack applications and AI-powered tools, from searchable video
-                and real-time dashboards to cloud-backed APIs.
-              </p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#work">Explore my work <Arrow direction="down" /></a>
-                <a className="text-link" href="#contact">Get in touch <Arrow /></a>
+        <section className="hero-runway" id="top" aria-labelledby="hero-title">
+          <div className="hero-scene">
+            <div className="hero-world" aria-hidden="true">
+              <div className="hero-road">
+                <Image src="/porsche-alpine-road.webp" alt="" fill priority sizes="(max-width: 640px) 1180px, 110vw" />
+              </div>
+              <div className="hero-car">
+                <Image
+                  src="/porsche-930.webp"
+                  alt=""
+                  fill
+                  priority
+                  unoptimized
+                />
+                <span className="hero-wheel hero-wheel-rear" />
+                <span className="hero-wheel hero-wheel-front" />
               </div>
             </div>
-            <figure className="hero-art">
-              <div className="hero-image">
-                <div className="hero-artwork">
-                  <Image
-                    src="/pink-lilies.png"
-                    alt=""
-                    priority
-                    fill
-                    sizes="(max-width: 840px) 90vw, (max-width: 1280px) 40vw, 470px"
-                  />
+            <div className="shell hero">
+              <div className="hero-copy">
+                <p className="eyebrow hero-role">Software engineer</p>
+                <h1 id="hero-title">Srujana <em>Bhavani<span>.</span></em></h1>
+                <p className="hero-intro">
+                  I build full-stack applications and AI-powered tools, from searchable video
+                  and real-time dashboards to cloud-backed APIs.
+                </p>
+                <div className="hero-actions">
+                  <a className="button button-primary" href="#work">Explore my work <Arrow direction="down" /></a>
+                  <a className="text-link" href="#contact">Get in touch <Arrow /></a>
                 </div>
-                <div className="hero-shine" aria-hidden="true" />
               </div>
-              <figcaption className="eyebrow">
-                <span>{CONTACT.location}</span>
-                <span>Currently at Nosh</span>
-              </figcaption>
-            </figure>
-          </div>
-          <div className="shell hero-foot">
-            <a className="scroll-cue eyebrow" href="#work"><span aria-hidden="true" />Scroll to explore</a>
+              <div className="hero-foot">
+                <span className="eyebrow hero-location">{CONTACT.location} <span aria-hidden="true">/</span> Currently at Nosh</span>
+                <a className="scroll-cue eyebrow" href="#work">Scroll to drive <Arrow direction="down" /></a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -138,13 +138,11 @@ export default function Home() {
               <h2 id="work-title">Selected <em>work.</em></h2>
               <ExternalLink href={CONTACT.github}>More on GitHub</ExternalLink>
             </div>
-            <div className="work-showcase">
-              <nav className="project-index shell" aria-label="Jump to a project">
-                {PROJECTS.map((project) => <a key={project.id} href={`#work-${project.id}`}>{project.name}</a>)}
-              </nav>
-              <div className="project-grid">
-                {PROJECTS.map((project) => <ProjectCard key={project.id} project={project} />)}
-              </div>
+            <nav className="project-index shell" aria-label="Jump to a project">
+              {PROJECTS.map((project) => <a key={project.id} href={`#work-${project.id}`}>{project.name}</a>)}
+            </nav>
+            <div className="project-grid shell">
+              {PROJECTS.map((project) => <ProjectCard key={project.id} project={project} />)}
             </div>
           </div>
         </section>
@@ -211,8 +209,9 @@ export default function Home() {
         </section>
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title">
-          <div className="contact-glow" data-reveal aria-hidden="true" />
-          <div className="lily-landing" aria-hidden="true" />
+          <div className="contact-road" aria-hidden="true">
+            <Image src="/porsche-alpine-road.webp" alt="" fill sizes="100vw" />
+          </div>
           <div className="shell section-spacing">
             <h2 id="contact-title" data-reveal>Let’s <em>talk.</em></h2>
             <a className="contact-email" href={`mailto:${CONTACT.email}`} data-reveal>{CONTACT.email} <Arrow /></a>
