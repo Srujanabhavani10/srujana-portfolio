@@ -1,7 +1,7 @@
 export const INTERNSHIP = {
   role: "Backend Intern",
   company: "Nosh by Euphotic Labs",
-  period: "2025 — Present",
+  period: "August 2026 — Present",
   summary:
     "Building and debugging AWS-backed services behind Nosh's live AI customer support platform (WhatsApp + voice).",
   responsibilities: [
@@ -46,11 +46,11 @@ export const ABOUT = {
   ],
   skills: {
     Languages: ["JavaScript", "TypeScript", "Python", "Java", "SQL"],
-    Frontend: ["React", "Next.js", "Tailwind CSS", "HTML/CSS", "Bootstrap"],
-    Backend: ["Node.js", "Express.js", "REST APIs", "Socket.io"],
+    Frontend: ["React", "Next.js", "Vite", "Tailwind CSS", "HTML/CSS", "Bootstrap"],
+    Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs", "Socket.io", "JWT authentication"],
     Cloud: ["AWS API Gateway", "DynamoDB", "S3"],
     Data: ["MySQL", "MongoDB"],
-    AI: ["NLP", "Chatbots", "ML workflows"],
+    AI: ["NLP", "faster-whisper", "BLIP", "MiniLM", "Vector search", "Groq API"],
   },
   learning: ["System Design", "Serverless patterns", "GraphQL"],
 };

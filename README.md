@@ -1,34 +1,20 @@
-# Srujana Bhavani — Portfolio Experience
+# Srujana Bhavani — Portfolio
 
-Immersive single-viewport portfolio built with Next.js 14, Tailwind CSS, Framer Motion, and GSAP.
+A Next.js portfolio for Srujana's projects, experience, and technical skills.
 
 ## Run locally
 
+From the directory containing this README:
+
 ```bash
-cd portfolio
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Open [localhost:3000](http://localhost:3000). Run `npm run build` to create a production build.
 
-## Features
+## Edit content
 
-- Cinematic loading with vertical glass-panel image reveal
-- Fixed one-screen scenes (no page scroll) with movie-like transitions
-- Soft spotlight cursor + subtle background parallax
-- Fullscreen project slides (arrow keys supported)
-- Procedural ambient music toggle (soft piano + rain + wind — no autoplay)
+Project descriptions, screenshots, links, and profile details live in `lib/data.ts`. The résumé PDF and portfolio images live in `public/`. See [DESIGN.md](./DESIGN.md) for the design notes.
 
-## Before you deploy
-
-Replace placeholder links in `lib/data.ts`:
-
-- Project `github` / `live` URLs
-- `CONTACT.github` and `CONTACT.linkedin`
-
-Swap assets in `public/` anytime:
-
-- `tulips.jpg` — background (keep filename, or update paths in `ParallaxBackground` / `LoadingScreen`)
-- `Srujana_Bhavani_Resume.pdf` — resume modal PDF
-- `ambience.mp3` — looping ambient soundtrack (soft / cinematic / no vocals)
+Set `NEXT_PUBLIC_SITE_URL` to the published URL when deploying.

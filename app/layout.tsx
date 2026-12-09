@@ -86,7 +86,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="overflow-hidden antialiased">{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
